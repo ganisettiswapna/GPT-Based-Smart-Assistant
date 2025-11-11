@@ -1,23 +1,11 @@
-from openai import OpenAI, RateLimitError
+from openai import OpenAI
 from apikey import api_data
 import os
 import speech_recognition as sr
 import pyttsx3
 import webbrowser
 
-
-client = OpenAI(api_key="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")
-
-def Reply(query):
-    try:
-        completion = client.chat.completions.create(
-            model="gpt-3.5-turbo",
-            messages=[{"role": "user", "content": query}],
-            max_tokens=200
-        )
-        return completion.choices[0].message.content
-    except RateLimitError:
-        return "⚠️ API quota exceeded. Please check your OpenAI billing settings."
+client = OpenAI(api_key=api_data)
 
 Model = "gpt-4o"
 
@@ -76,3 +64,4 @@ if __name__ == '__main__':
             webbrowser.open('www.google.com')
         if "bye" in query:
             break 
+
