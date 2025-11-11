@@ -1,2 +1,3 @@
 
-api_data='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'
+
+api_data='api_key_here'
